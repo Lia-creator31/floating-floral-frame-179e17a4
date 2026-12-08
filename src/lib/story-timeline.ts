@@ -105,7 +105,7 @@ export const WALK_BODY_RISE = 0.006;
 export const WALK_WEIGHT_SHIFT = 0.0015;
 export const WALK_LEG_SWING = 0;
 export const WALK_KNEE_BEND = 0.055;
-export const WALK_DISTANCE = 0.54;
+export const WALK_DISTANCE = 0.9;
 const STRIDE_LENGTH = WALK_DISTANCE / WALK_STEPS;
 
 export function evaluateFootState(stepCount: number, opposite = false) {

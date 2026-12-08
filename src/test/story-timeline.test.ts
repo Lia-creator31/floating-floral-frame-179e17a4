@@ -64,6 +64,12 @@ describe("3D Garden Story Timeline", () => {
     expect(endWalk.stepCount).toBe(6);
     expect(startWalk.walkOpacity).toBe(1);
     expect(startWalk.facingOpacity).toBe(0);
+    // Start slightly farther from the camera; retain the original stopping point.
+    expect(startWalk.walkZ).toBe(-0.9);
+    expect(startWalk.walkZ).toBeLessThan(-0.54);
+    expect(midWalk.walkZ).toBeCloseTo(-0.45);
+    expect(endWalk.walkZ).toBe(0);
+    expect(facing.walkZ).toBe(0);
     expect(midWalk.walkZ).toBeGreaterThan(startWalk.walkZ);
     expect(endWalk.walkZ).toBeGreaterThan(midWalk.walkZ);
 
@@ -128,7 +134,7 @@ describe("3D Garden Story Timeline", () => {
     expect(WALK_FOOT_LIFT).toBe(0.09);
     expect(evaluateFootState(0.5, true).lift).toBeGreaterThan(0.03 * 2);
     expect(WALK_LEG_SWING).toBe(0);
-    expect(WALK_DISTANCE).toBe(0.54);
+    expect(WALK_DISTANCE).toBe(0.9);
     expect(WALK_END).toBe(2.4);
   });
 
