@@ -121,7 +121,9 @@ export function createGardenScene(container: HTMLElement, opts: GardenOptions = 
   // Independent transparent flower frame: never baked into the garden background.
   const flowerArch = createCutoutCard(tex.flowerArch, proc.shadow, ASPECT.flowerArch, 1, 0);
   flowerArch.holder.position.set(0, GROUND - 0.6, FRAME_Z);
-  flowerArch.mesh.renderOrder = -8;
+  // Depth-sort the transparent frame with actors so its foreground placement
+  // remains visible as the couple approaches through the open centre.
+  flowerArch.mesh.renderOrder = 0;
   scene.add(flowerArch.holder);
 
   // Warm golden-hour sunbeams

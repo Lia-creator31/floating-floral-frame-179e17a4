@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { FRAME_Z, FRAME_ASPECT, GARDEN_FOV, getGardenLayout } from "@/lib/garden-layout";
+import { evaluateCoupleState, WALK_END } from "@/lib/story-timeline";
 
 describe("Garden framing", () => {
-  it("places the fixed frame modestly closer than the original depth", () => {
-    expect(FRAME_Z).toBeGreaterThan(-3);
-    expect(FRAME_Z).toBeLessThan(0);
-    expect(FRAME_Z).toBe(-1.5);
+  it("places the fixed frame in front of the couple's approach", () => {
+    expect(FRAME_Z).toBe(0.6);
+    const start = evaluateCoupleState(0);
+    const stop = evaluateCoupleState(WALK_END);
+    expect(FRAME_Z - start.walkZ).toBeCloseTo(3);
+    expect(FRAME_Z - stop.walkZ).toBeCloseTo(0.6);
+    expect(FRAME_Z).toBeGreaterThan(stop.walkZ);
   });
 
   it("keeps the frame and gathered animals within phones, tablets, laptops and TV screens", () => {

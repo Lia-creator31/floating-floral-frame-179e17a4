@@ -1,5 +1,5 @@
 // Scene composition is driven by aspect ratio, never by device names.
-export const FRAME_Z = -1.5;
+export const FRAME_Z = 0.6;
 export const GARDEN_FOV = 35;
 export const FRAME_ASPECT = 1040 / 672;
 
