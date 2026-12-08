@@ -1,6 +1,6 @@
 import * as THREE from "three";
 
-import bgUrl from "@/assets/garden-background.png.asset.json";
+import bgUrl from "@/assets/garden-burgundy-navy.png.asset.json";
 import coupleFacingUrl from "@/assets/couple-facing.webp.asset.json";
 import coupleWalkingUrl from "@/assets/couple-front-walking.webp.asset.json";
 import butterflyRedUrl from "@/assets/butterfly-red.webp.asset.json";
@@ -9,11 +9,8 @@ import rabbitUrl from "@/assets/rabbit.webp.asset.json";
 import fawnUrl from "@/assets/fawn.webp.asset.json";
 import squirrelUrl from "@/assets/squirrel.webp.asset.json";
 
-import flowerArch from "@/assets/flower-arch.png.asset.json";
-
 export const ASSET_URLS = {
   bg: bgUrl.url,
-  flowerArch: flowerArch.url,
   coupleFacing: coupleFacingUrl.url,
   coupleWalking: coupleWalkingUrl.url,
   red: butterflyRedUrl.url,
@@ -24,8 +21,7 @@ export const ASSET_URLS = {
 } as const;
 
 export const ASPECT = {
-  bg: 1920 / 1088,
-  flowerArch: 1040 / 672,
+  bg: 1680 / 944,
   coupleFacing: 522 / 1002,
   coupleWalking: 984 / 1370,
   red: 900 / 857,

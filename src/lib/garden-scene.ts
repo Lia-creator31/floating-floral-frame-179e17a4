@@ -52,7 +52,7 @@ export type GardenOptions = {
   reducedMotion?: boolean;
 };
 
-import { FRAME_Z, GARDEN_FOV, getGardenLayout } from "@/lib/garden-layout";
+import { GARDEN_FOV, getGardenLayout } from "@/lib/garden-layout";
 
 const GROUND = -2.4;
 const BG_Z = -12;
@@ -98,7 +98,6 @@ export function createGardenScene(container: HTMLElement, opts: GardenOptions = 
 
   const tex = {
     bg: load(ASSET_URLS.bg),
-    flowerArch: load(ASSET_URLS.flowerArch),
     coupleFacing: load(ASSET_URLS.coupleFacing),
     coupleWalking: load(ASSET_URLS.coupleWalking),
     red: load(ASSET_URLS.red),
@@ -109,7 +108,7 @@ export function createGardenScene(container: HTMLElement, opts: GardenOptions = 
   };
   const proc = createProceduralTextures();
 
-  // Background rose-arch garden
+  // Burgundy and navy flower beds form the garden background.
   const bg = new THREE.Mesh(
     new THREE.PlaneGeometry(1, 1),
     new THREE.MeshBasicMaterial({ map: tex.bg, toneMapped: false, depthWrite: false }),
@@ -117,14 +116,6 @@ export function createGardenScene(container: HTMLElement, opts: GardenOptions = 
   bg.position.set(0, -0.58, BG_Z);
   bg.renderOrder = -10;
   scene.add(bg);
-
-  // Independent transparent flower frame: never baked into the garden background.
-  const flowerArch = createCutoutCard(tex.flowerArch, proc.shadow, ASPECT.flowerArch, 1, 0);
-  flowerArch.holder.position.set(0, GROUND - 0.6, FRAME_Z);
-  // Depth-sort the transparent frame with actors so its foreground placement
-  // remains visible as the couple approaches through the open centre.
-  flowerArch.mesh.renderOrder = 0;
-  scene.add(flowerArch.holder);
 
   // Warm golden-hour sunbeams
   [
@@ -339,7 +330,6 @@ export function createGardenScene(container: HTMLElement, opts: GardenOptions = 
     const visW = visH * aspect;
     const H = Math.max(visH * 1.26, (visW * 1.22) / ASPECT.bg);
     bg.scale.set(H * ASPECT.bg, H, 1);
-    flowerArch.holder.scale.set(layout.archWidthScale, layout.archHeight, 1);
   };
   const ro = new ResizeObserver(resize);
   ro.observe(container);
@@ -655,8 +645,6 @@ export function createGardenScene(container: HTMLElement, opts: GardenOptions = 
         ];
       };
       return {
-        arch: bounds(flowerArch.holder),
-        archPosition: flowerArch.holder.position.toArray(),
         camera: camera.position.toArray(),
         time: storyTime,
         facing: bounds(facingCouple.holder),

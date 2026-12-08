@@ -31,5 +31,5 @@ use the editor.
 
 ## Garden architecture
 - Keep the Three.js scene dynamically imported by the mounted experience so browser-only rendering never runs during SSR.
-- Keep camera and frame composition in the pure viewport-layout module; animation time must not move the scenery.
+- Keep camera composition in the pure viewport-layout module; animation time must not move the scenery.
 - Preserve the target project's TanStack bootstrap and pinned packages when importing source code to maintain hosting compatibility.
