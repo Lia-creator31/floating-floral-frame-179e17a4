@@ -1,0 +1,105 @@
+[
+  {
+    "capability": "code",
+    "source": "TanStack React + Three.js",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "",
+    "evidence": "19 tests pass; original assets load; browser playback and fixed framing checked on phone, tablet, laptop and 4K TV viewports; landscape resize checked."
+  },
+  {
+    "capability": "schema",
+    "source": "No database code or schema detected",
+    "outcome": "not_applicable",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "records",
+    "source": "No record-backed capability detected",
+    "outcome": "not_applicable",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "auth identities",
+    "source": "No authentication detected",
+    "outcome": "not_applicable",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "authorization",
+    "source": "No access-controlled feature detected",
+    "outcome": "not_applicable",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "Nine existing media asset pointers",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "",
+    "evidence": "19 tests pass; original assets load; browser playback and fixed framing checked on phone, tablet, laptop and 4K TV viewports; landscape resize checked."
+  },
+  {
+    "capability": "external providers",
+    "source": "Static asset hosting only",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "",
+    "evidence": "19 tests pass; original assets load; browser playback and fixed framing checked on phone, tablet, laptop and 4K TV viewports; landscape resize checked."
+  },
+  {
+    "capability": "public endpoints",
+    "source": "No public API handlers detected",
+    "outcome": "not_applicable",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "callbacks",
+    "source": "None detected",
+    "outcome": "not_applicable",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "webhooks",
+    "source": "None detected",
+    "outcome": "not_applicable",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "schedules",
+    "source": "Browser animation timeline only",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "",
+    "evidence": "19 tests pass; original assets load; browser playback and fixed framing checked on phone, tablet, laptop and 4K TV viewports; landscape resize checked."
+  },
+  {
+    "capability": "secrets",
+    "source": "No required service keys detected",
+    "outcome": "not_applicable",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "cutover",
+    "source": "Preview only; publishing not requested",
+    "outcome": "not_applicable",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "verification",
+    "source": "Animation and device framing",
+    "outcome": "verify",
+    "status": "verified",
+    "next_action": "",
+    "evidence": "19 tests pass; original assets load; browser playback and fixed framing checked on phone, tablet, laptop and 4K TV viewports; landscape resize checked."
+  }
+]
